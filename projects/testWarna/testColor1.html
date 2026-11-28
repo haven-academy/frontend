@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4 Kotak 2x2 dengan RGB</title>
+  <style>
+    /* Reset margin dan padding */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #f5f5f5;
+      font-family: sans-serif;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;   /* 2 kolom sama lebar */
+      grid-template-rows: 1fr 1fr;      /* 2 baris sama tinggi */
+      width: 400px;                     /* ukuran total grid */
+      height: 400px;                   /* agar kotak persegi */
+      gap: 8px;                        /* jarak antar kotak */
+      background-color: transparent;
+    }
+
+    /* styling dasar tiap kotak */
+    .box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      font-size: 1.2rem;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+      transition: transform 0.2s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .box:hover {
+      transform: scale(1.02);
+    }
+
+    /* 4 kotak dengan background RGB berbeda */
+    .box1 {
+      background-color: rgb(255, 99, 71);   /* tomato */
+    }
+
+    .box2 {
+      background-color: rgb(60, 179, 113);  /* medium sea green */
+    }
+
+    .box3 {
+      background-color: rgb(30, 144, 255);  /* dodger blue */
+    }
+
+    .box4 {
+      background-color: rgb(238, 130, 238); /* violet */
+    }
+
+    /* opsional: tampilan label RGB di dalam kotak (agar lebih informatif) */
+    .box .label {
+      background: rgba(0,0,0,0.2);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* responsif untuk layar kecil */
+    @media (max-width: 450px) {
+      .grid-container {
+        width: 90vw;
+        height: 90vw;
+        gap: 6px;
+      }
+      .box {
+        font-size: 1rem;
+      }
+      .box .label {
+        font-size: 0.7rem;
+        padding: 2px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-container">
+    <!-- Kotak 1 -->
+    <div class="box box1">
+      <span class="label">rgb(255,99,71)</span>
+    </div>
+    <!-- Kotak 2 -->
+    <div class="box box2">
+      <span class="label">rgb(60,179,113)</span>
+    </div>
+    <!-- Kotak 3 -->
+    <div class="box box3">
+      <span class="label">rgb(30,144,255)</span>
+    </div>
+    <!-- Kotak 4 -->
+    <div class="box box4">
+      <span class="label">rgb(238,130,238)</span>
+    </div>
+  </div>
+</body>
+</html>
